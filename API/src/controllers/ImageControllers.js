@@ -1,10 +1,10 @@
 import multerConfig from '../config/multerConfig';
 import multer from 'multer';
-import Photo from '../models/Photo';
+import Image from '../models/Image';
 const upload = multer(multerConfig).single('photo');
 
 
-class PhotosController{
+class ImageController{
    async store(req, res){
         return upload(req, res, async (error) =>{
             if(error){
@@ -14,16 +14,23 @@ class PhotosController{
             };
             
             try {
+                const person_id = req.person_id;
                 const { filename, originalname } = req.file;
-                const { student_id } = req.body;
-                const photo = await Photo.create({ filename:filename,
+                const { product_id } = req.body;
+                if(!person_id && !product_id){
+                    res.status(400).json({
+                    errors: ['Id requested!']
+                });
+                }
+                const photo = await Image.create({ filename:filename,
                      originalname:originalname,
-                      student_id: student_id });
+                      person_id: person_id,
+                    product_id:product_id});
                 
                 res.json(photo);
             }catch (e){
                 res.status(400).json({
-                    errors: ['Aluno não existe!']
+                    errors: ['User not found!']
                 });
             }
         });
@@ -31,4 +38,4 @@ class PhotosController{
     }
 };
 
-export default new PhotosController();
+export default new ImageController();

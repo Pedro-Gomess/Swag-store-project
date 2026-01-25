@@ -1,15 +1,31 @@
-import { Sequelize, Model } from 'sequelize';
+import { Sequelize, Model, DataTypes } from 'sequelize';
 
 export default class Product extends Model {
     static init(sequelize){
         super.init({
+            product_id: {
+                type: Sequelize.STRING(36),
+                defaultValue:DataTypes.UUIDV4,
+                primaryKey:true,
+                allowNull:false
+            },
             name: {
                 type: Sequelize.STRING,
                 defaultValue:'',
                 validate:{
                     len:{
                        args: [2, 255],
-                        msg:'Campo "nome" deve ter entre 2 e 255 caracteres!'
+                        msg:'The name must have between 2 and 255 characters!'
+                    }
+                }
+            },
+            description: {
+                type: Sequelize.STRING(800),
+                defaultValue:'',
+                validate:{
+                    len:{
+                       args: [20, 800],
+                        msg:'The description must have between 20 and 800 characters!'
                     }
                 }
             },
@@ -19,27 +35,18 @@ export default class Product extends Model {
                 validate:{
                     len:{
                        args: [2, 25],
-                        msg:'Campo "cor" deve ter entre 2 e 25 caracteres!'
+                        msg:'The color must have between 2 and 255 characters!'
                     }
                 }
             },
-            type: {
-                type: Sequelize.STRING,
-                defaultValue:'',
-                validate:{
-                    len:{
-                       args: [2, 40],
-                        msg:'Campo "tipo" deve ter entre 2 e 40 caracteres!'
-                    }
-                }
-            },
+     
             gender: {
                 type: Sequelize.STRING,
                 defaultValue:'',
                 validate:{
                     len:{
                        args: [2, 25],
-                        msg:'Campo "gênero" deve ter entre 2 e 25 caracteres!'
+                        msg:'The gender must have between 2 and 25 characters!'
                     }
                 }
             },
@@ -49,7 +56,7 @@ export default class Product extends Model {
                 validate:{
                     len:{
                        args: [1, 255],
-                        msg:'Campo "tamanho" deve ter entre 1 e 255 caracteres!'
+                        msg:'The name must have between 1 and 25 characters!'
                     }
                 }
             },
@@ -58,7 +65,7 @@ export default class Product extends Model {
                 defaultValue:'',
                 validate:{
                     isFloat:{
-                        msg: 'campo "preço" deve ser um numero inteiro ou decimal!'
+                        msg: 'The price must be an integer or a decimal!'
                     }
                 }
             },
@@ -67,29 +74,34 @@ export default class Product extends Model {
                 defaultValue:'',
                 validate:{
                    len:{
-                    args:[2, 255],
-                        msg: 'campo "marca" deve ter entre 2 e 255 caracteres!'
+                    args:[1, 255],
+                        msg: 'The brand must have between 1 and 255 characters!'
                     }
                 }
             },
-            model: {
+            use: {
                 type: Sequelize.STRING,
                 defaultValue:'',
                 validate:{
                    len:{
                     args:[2, 255],
-                        msg: 'campo "modelo" deve ter entre 2 e 255 caracteres!'
+                        msg: 'The use must have between 2 and 255 characters!'
                     }
                 }
             },
-          
-           
            
         },
         { 
-            sequelize
+            sequelize,
+            tableName:'product'
         });
-        
-     
+    }
+
+    static associate(models){
+        this.belongsTo(models.Administrator, { foreignKey: 'administrator_id' });
+    };
+    static associate(models){
+        this.hasMany(models.Image, { foreignKey: 'product_id' });
+        this.hasMany(models.Review, { foreignKey: 'product_id' });
     }
 }

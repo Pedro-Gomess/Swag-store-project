@@ -1,8 +1,8 @@
 import {Router} from 'express';
-import photoController from '../controllers/PhotosControllers';
+import imageController from '../controllers/ImageControllers';
 import loginRequired from '../middlewares/LoginRequired';
 const router = new Router();
 
-router.post('/', loginRequired, photoController.store);
+router.post('/', loginRequired, imageController.store);
 
 export default router;

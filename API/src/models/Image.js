@@ -1,9 +1,15 @@
-import { Sequelize, Model } from 'sequelize';
+import { Sequelize, Model, DataTypes } from 'sequelize';
 import appConfig from '../config/appConfig';
-export default class Photo extends Model {
+export default class Image extends Model {
     static init(sequelize){
         super.init({
 
+            image_id:{
+                type:Sequelize.STRING(36),
+                primaryKey:true,
+                defaultValue:DataTypes.UUIDV4,
+                allowNull:false
+            },
             filename:{
                 type:Sequelize.STRING,
                 defaultValue: '',
@@ -34,13 +40,14 @@ export default class Photo extends Model {
         },
         { 
             sequelize,
-            tableName: 'photo'
+            tableName: 'image'
         });
 
         return this;    
     }
 
     static associate(models){
-        this.belongsTo(models.Student, { foreignKey: 'student_id' })
+        this.belongsTo(models.Product, { foreignKey: 'product_id' });
+        this.belongsTo(models.Person, { foreignKey: 'person_id' });
     }
-}
+};

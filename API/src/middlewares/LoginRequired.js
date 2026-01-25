@@ -1,12 +1,12 @@
 import jwt from "jsonwebtoken";
-import User from "../models/User";
+import Person from "../models/Person";
 
 export default async (req, res, next)=>{
     const { authorization } = req.headers;
 
     if(!authorization){
-        res.status(401).json({
-            erros: ['Token requisitado!']
+        return res.status(401).json({
+            erros: ['Token request!']
         });
     }
 
@@ -14,16 +14,17 @@ export default async (req, res, next)=>{
 
     try {
         const dados = jwt.verify(token, process.env.TOKEN_SECRET);
-        const { id, email } = dados;
-        const user = await User.findOne({ where: {id, email} });
+        const { person_id, email, user_id} = dados;
+        const person = await Person.findOne({ where: {person_id, email} });
 
-        if(!user){
+        if(!person){
              return  res.status(401).json({
-            erros:['Token expirado ou inválido!' ]
+            erros:['Token expired or invalid!' ]
             });
         }
-        req.userId = id;
-        req.userEmail = email;
+        req.person_id = person_id;
+        req.personEmail = email;
+        req.user_id = user_id;
 
 
         return next();

@@ -1,5 +1,5 @@
 import Student from "../models/Student";
-import Photo from "../models/Photo";
+import Photo from "../models/Image";
 class StudentController{
     async store (req, res){
         try {
@@ -43,7 +43,7 @@ class StudentController{
             }      
             return res.json(students);        
             
-        } catch (e) {            
+        } catch (e) {        
             res.status(401).json({
                 errors: e.errors.map(err => err.message)
             });
