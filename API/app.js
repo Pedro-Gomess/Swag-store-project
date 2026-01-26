@@ -11,6 +11,7 @@ import admRoutes from './src/routes/admRoutes';
 import imageRoutes from './src/routes/imageRoutes';   
 import reviewRoutes from './src/routes/reviewRoutes';   
 import cartRoutes from './src/routes/cartRoutes';   
+import adressRoutes from './src/routes/adressRoutes';   
 
 import './src/database';
 
@@ -32,6 +33,7 @@ class App{
         this.app.use('/image', imageRoutes);
         this.app.use('/review', reviewRoutes);
         this.app.use('/cart', cartRoutes);
+        this.app.use('/adress', adressRoutes);
         this.app.use('/', productRoutes);
     }
 }

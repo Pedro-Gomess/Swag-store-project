@@ -50,42 +50,38 @@ class CartController{
     }
     async index(req, res){
         try {
-            const person_id = req.person_id
+            const user_id = req.user_id
           
-            const user = await User.findOne({
-                where:{
-                    person_id:person_id
-                }
-            });
-            
-            if(!user){
-                return res.status(404).json({
-                    errors: 'User not found!'
-                });  
-            };
-
-            const { user_id } = user;
-            
             if(!user_id){
                 return res.status(404).json({
-                    errors: 'Something went wrong!'
+                    errors: 'Login required!'
                 });  
             };
+            const cart = await Cart.findOne({
+                where:{ user_id:user_id}
+            });
+            const {cart_id} = cart;
+            if(!cart){
+                res.json({
+                    errors: 'Something went wrong!'
+                })
+            }
 
-            const review = await Review.findAll({
+            const itens = await CartItens.findAll({
                 where:{
-                    user_id:user_id
+                    cart_id:cart_id
                 }
             });
-            if(!review){
+            if(!itens || itens.length == 0){
                 res.json({
-                    errors: 'There is no review here:('
+                    errors: 'There is no itens here:('
                 })
             }
             return  res.json({
-                "Your reviews": review
+                "Your itens": itens
             });
         } catch (e) {
+            console.log(e);
             return res.status(404).json({
                 errors: e.errors.map((err) => err.message)
             });   
@@ -94,18 +90,18 @@ class CartController{
 
     async delete(req, res){
         try {
-            const { review_id } = req.body;
-            if(!review_id){
+            const { cart_iten_id } = req.body;
+            if(!cart_iten_id){
                 return res.json({errors: ['There is no review selected!']});
             };
-            const review = await Review.findByPk(review_id);
+            const item = await CartItens.findByPk(cart_iten_id);
 
-            if(!review){
-                return res.json({errors: ['review not found!']});
+            if(!item){
+                return res.json({errors: ['Item not found!']});
             };
             
-            await review.destroy();
-            return  res.json("Review deleted!");
+            await item.destroy();
+            return  res.json("Item deleted!");
         } catch (e) {
             return res.status(404).json({
                 errors: e.errors.map((err) => err.message)

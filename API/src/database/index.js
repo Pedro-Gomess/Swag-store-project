@@ -9,8 +9,9 @@ import Product from "../models/Product.js";
 import Review from "../models/Review.js";
 import Cart from "../models/Cart.js";
 import CartItens from "../models/CartItens.js";
+import Adress from "../models/Adress.js";
 
-const models = [ Student, User, Image, Cart, CartItens, Product, Person, Administrator, Review];
+const models = [ Student, User, Image, Adress, Cart, CartItens, Product, Person, Administrator, Review];
 const connection = new Sequelize(database);
 models.forEach((model) => model.init(connection));
 models.forEach((model) => model.associate && model.associate(connection.models));
